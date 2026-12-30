@@ -1,0 +1,41 @@
+<?php
+namespace App\Http\Controllers;
+
+use Illuminate\Http\Request;
+use App\Models\Frontwebsitecontact;
+use App\Models\Gpdetails;
+
+class FrontwebsitecontactController extends Controller
+{
+    public function store(Request $request)
+    {
+        $request->validateWithBag('contact', [
+            'name'    => 'required|string|max:255',
+            'email'   => 'required|email|max:255',
+            'message' => 'required|string|max:1000',
+            'mobile_no' => ['required', 'regex:/^[0-9]{10}$/'],
+            'gp_name_in_url'   => 'required|string',
+        ], [
+            'name.*'      => 'कृपया आपले नाव योग्य भरा.',
+            'email.*'     => 'कृपया योग्य ईमेल पत्ता टाका.',
+            'message.*'   => 'कृपया संदेश लिहा (जास्तीत जास्त १००० अक्षरे).',
+            'mobile_no.*' => 'कृपया १० अंकी योग्य मोबाईल नंबर टाका.',
+        ]);
+
+        // frontwebsitecontacts.gp_user_id is NOT NULL, so resolve the GP from its URL name.
+        $gp = Gpdetails::where('gp_name_in_url', $request->input('gp_name_in_url'))
+            ->where('is_deleted', 0)
+            ->first();
+        if (!$gp) {
+            return redirect()->to(url()->previous() . '#contact')
+                     ->with('error', 'काहीतरी चूक झाली. कृपया पुन्हा प्रयत्न करा.');
+        }
+
+        $contact = new Frontwebsitecontact($request->only(['name', 'email', 'message', 'mobile_no', 'gp_name_in_url']));
+        $contact->gp_user_id = $gp->id;
+        $contact->save();
+
+        return redirect()->to(url()->previous() . '#contact')
+                 ->with('success', 'आपला संदेश यशस्वीरित्या जतन झाला आहे!');
+    }
+}
