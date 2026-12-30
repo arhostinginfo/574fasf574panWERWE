@@ -741,3 +741,8 @@ body.gp-theme .gp-copy { margin-top: 12px; padding-top: 12px; }
 body.gp-theme .gp-foot-art { position: absolute; inset: 0; z-index: 0; height: auto; margin: 0; background-size: max(100%, 1100px) auto; background-repeat: no-repeat; background-position: center bottom; opacity: .3; pointer-events: none; }
 body.gp-theme .gp-foot-art { background-image: url("../images/gp-village-footer.svg") !important; }
 @media (max-width: 767px) { body.gp-theme .gp-copy { padding-left: 52px; padding-right: 52px; } }
+
+/* famous places: every photo is shown whole, in a frame of one fixed height */
+body.gp-theme #famous-places .place-card img { width: 100%; height: 320px; aspect-ratio: auto; object-fit: contain; padding: 12px; margin: 0 !important; background: #EDF3FA; border-bottom: 1px solid var(--gp-border); }
+body.gp-theme.dark #famous-places .place-card img { background: #0F1430; }
+@media (max-width: 767px) { body.gp-theme #famous-places .place-card img { height: 240px; padding: 8px; } }
