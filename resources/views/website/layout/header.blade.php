@@ -496,6 +496,7 @@
     <!-- Theme: look only, loaded last -->
     <link rel="stylesheet" href="https://unpkg.com/lucide-static@0.460.0/font/lucide.css">
     <link rel="stylesheet" href="{{ asset('asset/css/gp-theme.css') }}?v={{ @filemtime(public_path('asset/css/gp-theme.css')) }}">
+    <link rel="stylesheet" href="{{ asset('asset/css/gp-colors-blue.css') }}?v={{ @filemtime(public_path('asset/css/gp-colors-blue.css')) }}">
 </head>
 
 <body class="gp-theme">
